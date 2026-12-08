@@ -1,0 +1,10 @@
+# Local backups and private planning, at any directory level
+old/
+old-*/
+_planning/
+
+# macOS metadata
+.DS_Store
+._*
+
+# Browser uploads do not apply these rules; use the reviewed file list.
