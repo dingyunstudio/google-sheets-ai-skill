@@ -12,7 +12,7 @@ The skill provides methods and verification criteria. Available tools perform th
 
 > **Version: 0.1.0.**
 >
-> Includes the Skill, 13 reference chapters and two templates.
+> Includes the Skill, 13 reference chapters and two templates. The package has completed native Google Sheets operation tests and a successful live ChatGPT editing test with a pre-edit backup and result readback.
 
 This English page covers the README. The operational chapters and templates are written in Traditional Chinese.
 
@@ -95,9 +95,9 @@ In the same conversation, continue with additional requirements. A new target, t
 
 ### Test coverage and limits
 
-Four batches of isolated Google Sheets backend scenarios have been tested in Codex. They cover bounded value updates, cross-sheet transfers, dropdowns and percentage formulas, staged writes, selected structural operations, bounded repair and stopping behavior, and workbook construction and migration using five fictional records. Results apply only to each batch's frozen package version, tools, data types and scope. The current wording and build-sequence revisions have not been retested against live Google Sheets.
+Four batches of isolated Google Sheets backend scenarios have been tested in Codex. They cover bounded value updates, cross-sheet transfers, dropdowns and percentage formulas, staged writes, selected structural operations, bounded repair and stopping behavior, and workbook construction and migration using five fictional records. Results apply only to each batch's frozen package version, tools, data types and scope. A live ChatGPT editing task also succeeded: a backup was created before editing, the spreadsheet was changed, and the result was confirmed by target readback. In that task, Sheets `modified_time` updated later than the data readback; the cause was not established, so the timestamp alone was not used to judge write success.
 
-Structural results are primarily API and metadata evidence. ChatGPT, visual interaction, cross-session behavior, permission enforcement, real interruptions or concurrent edits, and full restoration remain unverified. These results do not establish complete acceptance of the Skill or support across all environments.
+Structural results from the isolated scenarios are primarily API and metadata evidence. Visual interaction, cross-session behavior, permission enforcement, real interruptions or concurrent edits, and full restoration remain unverified. These results do not establish complete acceptance of the Skill or support across all environments.
 
 ### Environment and local installation
 
