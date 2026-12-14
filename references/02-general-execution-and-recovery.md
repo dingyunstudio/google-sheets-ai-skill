@@ -335,7 +335,7 @@ Final Result｜PASS／STOP。
 <a id="b2-a-5-00"></a>
 ### **B2-A.5-00｜B2-A → C3 總導航速查表**
 
-使用方式：先依任務類型讀「主要入口」；只有主要入口要求補證據時，才讀 Case／Reference。完成後必須回到指定的 [B2-A](01-general-assessment.md#b2-a) 判定點。
+使用方式：先依任務類型讀「主要入口」；遇到具體方法、Request、讀回、失敗、修復或驗收問題時，依 [A1 操作導航](00-navigation.md#operational-navigation) 主動加讀對應的 Case／Reference；不得把歷史觀察當成本次施工授權。完成後必須回到指定的 [B2-A](01-general-assessment.md#b2-a) 判定點。
 
 | 任務類型 | 主要正式入口 | 需要時再讀／轉向 | 完成後回到 |
 | :---- | :---- | :---- | :---- |
@@ -348,7 +348,7 @@ Final Result｜PASS／STOP。
 | Display／Canonical、Projection、進度與條件格式呈現 | [C3.1-R09](07-rules-r09-r12.md#c3-1-r09)｜進度條、條件格式與無障礙呈現 | 結構 Metadata／Readback 查 [C3.1-R07](06-rules-r07-r08.md#c3-1-r07)；Current Capability 查 [C3.1-R11](07-rules-r09-r12.md#c3-1-r11) | [B2-A.3-04](02-general-execution-and-recovery.md#b2-a-3-04) |
 | **Row Group／Native Structure** | [C3.1-R08](06-rules-r07-r08.md#c3-1-r08)｜Row Group 與 Native Structure | 共通 Structure Operation 資料查 [C3.1-R07](06-rules-r07-r08.md#c3-1-r07)；長期設計先轉 [B2-B](03-multi-sheet-and-structure.md#b2-b) | [B2-A.3-04](02-general-execution-and-recovery.md#b2-a-3-04)；結構任務轉 [B2-B](03-multi-sheet-and-structure.md#b2-b) |
 | Legacy／Canonical Value 精確正規化 | [C3.1-R12](07-rules-r09-r12.md#c3-1-r12)｜Bounded Find／Replace Value Normalization | Mapping、Request 與 Readback 依本 Rule 及本次任務證據；大量 Migration 或跨欄 Mapping 轉 [B2-B.5](03-multi-sheet-and-structure.md#b2-b-5) | 限定正規化回 [B2-A.3-04](02-general-execution-and-recovery.md#b2-a-3-04)；Migration 回 [B2-B.6](03-multi-sheet-and-structure.md#b2-b-6) |
-| **未知 Method、Payload 放大、能力升級** | [C3.1-R10](07-rules-r09-r12.md#c3-1-r10)｜Payload 與證據升級 | 先查 [C3.1-R11](07-rules-r09-r12.md#c3-1-r11)；Case／Reference 只在驗證或重播時閱讀 | [B2-A.2-03](01-general-assessment.md#b2-a-2-03) 或 [B2-A.3-04](02-general-execution-and-recovery.md#b2-a-3-04) |
+| **未知 Method、Payload 放大、能力升級** | [C3.1-R10](07-rules-r09-r12.md#c3-1-r10)｜Payload 與證據升級 | 先查 [C3.1-R11](07-rules-r09-r12.md#c3-1-r11)；依問題查 [操作 Reference 導航](00-navigation.md#operational-navigation)，取得方法、已知限制與讀回；未知當次能力仍保持唯讀 | [B2-A.2-03](01-general-assessment.md#b2-a-2-03) 或 [B2-A.3-04](02-general-execution-and-recovery.md#b2-a-3-04) |
 | **名詞、Canonical Value、Alias 或定義衝突** | [E5.1-R01](12-terms-and-naming.md#e5-1-r01)｜Google Sheets 工作簿、分頁與搭建名詞字典 | 若是正式來源、Owner 或版本衝突，回 [B2-A.1-03](01-general-assessment.md#b2-a-1-03) 或轉 [B2-B.2](03-multi-sheet-and-structure.md#b2-b-2) | 回原 [B2-A](01-general-assessment.md#b2-a) 判定點 |
 
 * 停止條件：速查表無法唯一對應、[C3.1](04-rules-r01-r04.md#c3-1) Rule 與 [C3.1-R11](07-rules-r09-r12.md#c3-1-r11) Current Capability Gate 衝突，或只能找到歷史 Case／Reference 時，保持唯讀並回到 [B2-A.2-03](01-general-assessment.md#b2-a-2-03)。
@@ -361,7 +361,7 @@ Final Result｜PASS／STOP。
 * 一般資料讀寫、公式、格式、驗證與修復依 [C3](04-rules-r01-r04.md#c3) 對應章節執行。  
 * 不得用 [B2-A](01-general-assessment.md#b2-a) 的判斷摘要取代 [C3](04-rules-r01-r04.md#c3) 的正式操作規格。
 
-**導航｜依本章速查表進入具名 [C3](04-rules-r01-r04.md#c3) Rule；案例與歷史原始證據不包含於本套件，也不作執行入口。執行完成回 [B2-A.3-04](02-general-execution-and-recovery.md#b2-a-3-04)；異常修復完成回 [B2-A.4-02](02-general-execution-and-recovery.md#b2-a-4-02)。**
+**導航｜依本章速查表進入具名 [C3](04-rules-r01-r04.md#c3) Rule；操作案例與 Reference 提供具體方法，依 [A1 操作導航](00-navigation.md#operational-navigation) 主動查閱具體方法、排錯及驗收。Rule 仍是准入、授權及停止條件的第一入口。執行完成回 [B2-A.3-04](02-general-execution-and-recovery.md#b2-a-3-04)；異常修復完成回 [B2-A.4-02](02-general-execution-and-recovery.md#b2-a-4-02)。**
 
 <a id="b2-a-5-02"></a>
 ### **B2-A.5-02｜工作簿層或長期結構任務轉入 B2-B**
@@ -380,3 +380,9 @@ Final Result｜PASS／STOP。
 * 若只是查詢或呈現需求，也先由 [B2-B](03-multi-sheet-and-structure.md#b2-b) 判斷能否使用既有 View／Projection，而不是直接建立新 Source。
 
 **導航｜一般操作技術：[C3](04-rules-r01-r04.md#c3)；工作簿／分頁／結構／Migration／Release：[B2-B](03-multi-sheet-and-structure.md#b2-b)；需要建立正式規格：[D4](09-build-entry-r01-r12.md#d4)。**
+
+### 有界修正實例
+
+小型唯一欄位的 Mapping 錯置，如果受影響格唯一且有限、Before／備份證實原值、Expected 清楚、行 ID／公式／結構未受影響、同一授權涵蓋修正，依 B2-A.3-04.04 最多一次 bounded recovery，再 fresh readback；再次 mismatch 即 STOP。不是每一個局部錯誤都要自動轉大型規劃，也不能拿此例授權廣泛修復。受控操作案例中一例更正人工值後衍生值 0→1；另一例衍生值仍 0 觸發 STOP，之後無寫入；最終有界格狀態一致；完整 post-STOP 結構 inventory 與 ACL 須獨立核對，不以格狀態代替。
+
+歷史受控操作記錄有六個 API-only 結果、一次依原授權的有界修正和兩次 expected STOP；當時並非所有操作都取得完整原始回應。保留 STOP 為正確安全結果，不把預期停止寫成產品無效或已證明所有實際能力。

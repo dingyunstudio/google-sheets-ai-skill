@@ -34,7 +34,8 @@
 | 在一張分頁更新限定欄位 | [B2-A.1](01-general-assessment.md#b2-a-1) → [B2-A.2](01-general-assessment.md#b2-a-2) | [C3.1-R05](05-rules-r05-r06.md#c3-1-r05) | [B2-A.3-04](02-general-execution-and-recovery.md#b2-a-3-04)／4-02 |
 | 只讀、搜尋、摘要、理解欄位 | [B2-A.1-01](01-general-assessment.md#b2-a-1-01)／1-03 | [C3.1-R02](04-rules-r01-r04.md#c3-1-r02) | 回 [B2-A.4-02](02-general-execution-and-recovery.md#b2-a-4-02) 或回報資料缺口 |
 | 調整 Display／Canonical、Projection、進度或條件格式呈現 | [B2-A.1](01-general-assessment.md#b2-a-1) → [B2-A.2](01-general-assessment.md#b2-a-2) | [C3.1-R09](07-rules-r09-r12.md#c3-1-r09)；能力不明再讀 [C3.1-R11](07-rules-r09-r12.md#c3-1-r11) | 成功回 [B2-A.3-04](02-general-execution-and-recovery.md#b2-a-3-04)；能力或 Readback 不明回 [B2-A.4-02](02-general-execution-and-recovery.md#b2-a-4-02) |
-| 新增列或 Append 歷史／Evidence | [B2-A.3-02](02-general-execution-and-recovery.md#b2-a-3-02) | [C3.1-R05](05-rules-r05-r06.md#c3-1-r05) | [B2-A.4-02](02-general-execution-and-recovery.md#b2-a-4-02) |
+| 新增資料列或 Append 歷史／Evidence（不涉及結構插列） | [B2-A.3-02](02-general-execution-and-recovery.md#b2-a-3-02) | [C3.1-R05](05-rules-r05-r06.md#c3-1-r05) | [B2-A.4-02](02-general-execution-and-recovery.md#b2-a-4-02) |
+| 插入／刪除整列、影響 Row Group／Gap | [B2-B.3](03-multi-sheet-and-structure.md#b2-b-3) → [R07／R08](06-rules-r07-r08.md#c3-1-r07) | [定位與結構讀回](13-operational-structure-and-row-groups.md#missing-row-groups)；核查 Before、拓撲及必要可見性 | [B2-B.6](03-multi-sheet-and-structure.md#b2-b-6) |
 | 跨兩張以上分頁傳送資料 | [B2-B.2](03-multi-sheet-and-structure.md#b2-b-2) → [B2-B.4](03-multi-sheet-and-structure.md#b2-b-4) | [C3.1-R02](04-rules-r01-r04.md#c3-1-r02)／R04／R05 | [B2-B.6](03-multi-sheet-and-structure.md#b2-b-6) |
 | 多區塊／批次／Atomicity／部分成功 | [B2-A.3-02](02-general-execution-and-recovery.md#b2-a-3-02) 或 [B2-B.5](03-multi-sheet-and-structure.md#b2-b-5) | [C3.1-R06](05-rules-r05-r06.md#c3-1-r06) | [B2-B.6](03-multi-sheet-and-structure.md#b2-b-6) 或 [B2-A.4](02-general-execution-and-recovery.md#b2-a-4) |
 | 新增分頁、欄位、Named Range、Validation、Protection、Merge、Freeze 或 Group | [B2-B.2](03-multi-sheet-and-structure.md#b2-b-2) → [B2-B.3](03-multi-sheet-and-structure.md#b2-b-3) | [C3.1-R07](06-rules-r07-r08.md#c3-1-r07)；Row Group 另讀 R08 | [B2-B.6](03-multi-sheet-and-structure.md#b2-b-6) |
@@ -59,7 +60,25 @@
 [B2-B](03-multi-sheet-and-structure.md#b2-b) 已確認目的、來源、目標與授權，但缺少正式 Sheet／Field／Mapping／Candidate／Acceptance 記錄時，進 [D4.1](09-build-entry-r01-r12.md#d4-1)；[D4](09-build-entry-r01-r12.md#d4) 完成後回 [B2-B](03-multi-sheet-and-structure.md#b2-b)，不得由 [D4](09-build-entry-r01-r12.md#d4) 自行宣告 Release。
 <a id="a1-2-04"></a>
 #### A1.2-04｜只在必要時讀 Case／Reference
-Rule 是一般施工入口。Case 只說明單一具名情境；Reference 只在查證、重播、診斷或重新驗證時閱讀。必要操作步驟不得只存在於 Reference。
+Rule 是一般施工入口，定義准入、授權、驗證與停止條件。遇到下列任務或問題時，加讀對應的操作 Reference 取得 Request、Readback 與已知界線。
+<a id="operational-navigation"></a>
+
+#### 查具體操作與排查方式
+
+| 問題 | 查閱路徑 |
+|---|---|
+| 一般 metadata 沒有 Row Group／其他結構欄位，無法定位插列／刪列、巢狀或 Gap | [Before 與結構讀回](13-operational-structure-and-row-groups.md#missing-row-groups) → [精確零命中替代方法及限制](13-operational-structure-and-row-groups.md#zero-match-structure-readback) → [R07／R08](06-rules-r07-r08.md#c3-1-r07) 與 [R11](07-rules-r09-r12.md#c3-1-r11)；缺必要 Before 仍 STOP，不把寫入當唯讀 |
+| 章節標題應留在群組外，或要分辨控制器位置、空白 Gap 與標題列 | [控制器與標題列](13-operational-structure-and-row-groups.md#group-controller) → [R07／R08](06-rules-r07-r08.md#c3-1-r07) |
+| 要保留收合、實際列可見性與 flag 不合，或有 Filter／手動隱藏 | [member visibility](13-operational-structure-and-row-groups.md#member-visibility) → [R08](06-rules-r07-r08.md#c3-1-r08) |
+| 要搬移、排序、複製分頁、合併或保護 | [結構操作證據](13-operational-structure-and-row-groups.md#other-structure) → [R07](06-rules-r07-r08.md#c3-1-r07)；跨簿查 [遷移順序與讀回](14-operational-cells-and-batches.md#cross-workbook-migration)，再回 B2-B.4／5 及 [D4.3](11-reference-build-gates-and-acceptance.md#d4-3) |
+| updateCells／repeatCell 的 Request Shape 或 Field Mask 不明 | [有界值與格式](14-operational-cells-and-batches.md#bounded-cells) → [R05／R06](05-rules-r05-r06.md#c3-1-r05) |
+| Data Type、公式／顯示值、CellData 或 Structure 回傳不全 | [三層讀回](14-operational-cells-and-batches.md#three-layer-readback) → [R04](04-rules-r01-r04.md#c3-1-r04) |
+| API 400、讀回範圍錯誤、Schema Error 或批次結果未知 | [批次與錯誤排查](14-operational-cells-and-batches.md#batch-errors) → [R06](05-rules-r05-r06.md#c3-1-r06)／[Recovery](02-general-execution-and-recovery.md#b2-a-4) |
+| 下拉、保護或條件格式更新受限，或舊值使顯示規則失效 | [Validation 與顯示相容](14-operational-cells-and-batches.md#validation-and-presentation) → [R07](06-rules-r07-r08.md#c3-1-r07)／[R09](07-rules-r09-r12.md#c3-1-r09)／[R11](07-rules-r09-r12.md#c3-1-r11) |
+| 只換單欄的完整儲存格值 | [有界精確正規化](14-operational-cells-and-batches.md#bounded-normalization) → [R12](07-rules-r09-r12.md#c3-1-r12) |
+
+在目前授權內找可用的讀取能力並確認實際回傳，再判定是否需換環境。遇強制停止時可查方法與現況，寫入依 STOP／Recovery。仍缺必要能力時，說明查過的路徑、缺少欄位或權限及實際停點。
+
 <a id="a1-3"></a>
 ### A1.3｜找不到答案或來源衝突
 <a id="a1-3-01"></a>
@@ -90,3 +109,14 @@ Rule 是一般施工入口。Case 只說明單一具名情境；Reference 只在
 #### A1.5-01｜導航是否完成
 只有當讀者能從 [A1](00-navigation.md#a1) 唯一走到正確 B2／[C3](04-rules-r01-r04.md#c3)／[D4](09-build-entry-r01-r12.md#d4)／[E5](12-terms-and-naming.md#e5) 入口，且每個操作章都能回到明確的 Readback、完成、停止或修復位置，全文導航才算完整。
 本手冊不以『看起來完成』作結；所有寫入與結構操作都必須有 Actual、Guard、Evidence 與可追溯的下一步。
+
+### 具體操作快速入口（先完成適用 Rule 與備份）
+
+- XLSX 日期匯入後空白、零與公式空白：[日期／型態](14-operational-cells-and-batches.md#date-import-and-typed-blanks)。
+- 公式傳送、下拉、Note、Named Range、Freeze：[公式與驗證](14-operational-cells-and-batches.md#formula-validation-notes)。
+- 欄寬列高、格式 guard、解析錯誤：[格式與錯誤](14-operational-cells-and-batches.md#format-and-error-diagnosis)。
+- Row Group Before、After、成員可見性及跨 Session：[RF08 驗收](13-operational-structure-and-row-groups.md#rf08-before-after-acceptance)。
+- 原生候選與有限容量遷移：[候選及對帳](14-operational-cells-and-batches.md#candidate-migration-reconciliation)。
+- 進度文字條：[RF01](08-reference-progress-display-profile.md#c3-3-rf01)。
+
+Rule 提供准入與操作責任；Case／Reference 提供具體方法、歷史成敗、排錯和驗收，不是第二授權。建置規格缺口回 D4，核准後回 B2-B；AI 先查技術證據，不要求使用者填工程表。

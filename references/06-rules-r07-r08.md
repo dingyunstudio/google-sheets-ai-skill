@@ -125,13 +125,13 @@ Auto Resize 應限制在實際使用的列／欄或核准區段，避免空白�
 
 **Collapsed Presentation Reconciliation Guard｜在 structural insertion／mutation 影響 intended Native Group，且 Expected state 應維持 collapsed 時，`collapsed = true` 僅能證明 Group metadata，不能單獨證明所有 member rows 已呈現正確 collapsed／hidden presentation。結構操作後不得沿用 mutation 前的 row number、boundary 或 runtime coordinates；必須依序執行 `FRESH-BIND → REASSERT COLLAPSED → FRESH-READ TOPOLOGY → VERIFY MEMBER VISIBILITY`：FRESH-BIND 重新取得 current group boundary、depth、affected member rows、runtime coordinates 與 collapsed state；REASSERT COLLAPSED 只以合規 Native Group mechanics 重新宣告 intended group collapsed state，不得以 manual row hide、rebuild group 或 arbitrary re-depth 替代；FRESH-READ TOPOLOGY 在 mutation／reassert 後重新讀 current boundaries、depth、collapsed state 與 affected member range，不得只相信 mutation response 或舊 snapshot；VERIFY MEMBER VISIBILITY 最後獨立驗證 actual member rows 的 effective visibility／collapsed presentation。metadata PASS ≠ presentation PASS；若 collapsed \= true 但 member visibility 仍 mixed，依 Warning／Ambiguous State Guard STOP，不得自行升級為 manual hide、rebuild group、arbitrary re-depth 或其他未授權 workaround。**
 
-**Evidence Boundary｜原方法曾在特定受控測試與復原情境觀察到 Native Group metadata 與 member visibility 不一致，並在該範圍驗證上述 reconciliation sequence；私人案例不包含於本套件，此方法在新的 Runtime 使用前仍須依當次 Environment／Method／Scope 驗證。不得推論所有 insert row 都會破壞 Group、所有 structural insertion 都會產生 mixed visibility、所有 Group 問題都必須 reassert collapse，也不得把 expand → collapse 當成預設、必要或唯一 recovery。**
+**Evidence Boundary｜原方法曾在特定受控測試與復原情境觀察到 Native Group metadata 與 member visibility 不一致，並在該範圍驗證上述 reconciliation sequence；此方法使用前仍須依當次 Environment／Method／Scope 驗證。不得推論所有 insert row 都會破壞 Group、所有 structural insertion 都會產生 mixed visibility、所有 Group 問題都必須 reassert collapse，也不得把 expand → collapse 當成預設、必要或唯一 recovery。**
 
 **Single-operation Boundary｜若本次 Write Unit 只調整 expanded／collapsed state，只能修改該 state；不得同時 add／delete Group、改 Group range、改 depth、搬移 Rows、寫入資料、改 formula／validation／protection，或做其他未授權 structure change。**
 
 **Warning／Ambiguous State Guard｜若 Connector、API、UI 或執行介面出現 warning、confirmation requirement、unsupported／unknown behavior、ambiguous result、無法確認 write 是否實際成立，或無法取得 collapsed readback，Execution 必須 STOP 並保存現場；不得盲目 retry、重送相同 write、自行切換未授權方法、要求使用者手動略過 warning 作正式 evidence，亦不得因畫面看似收合／展開就宣稱 PASS。**
 
-**操作邊界｜一般 Row Group 任務只讀本章即可執行；需要重新驗證、Gap 測試、Native Matrix 或 UI／Metadata 對照時，依本章與 [C3.1-R04](04-rules-r01-r04.md#c3-1-r04) 的必要項目建立當次證據。**
+**操作邊界｜本章規定 Row Group 的執行與驗收條件。需要具體 Request、一般 metadata 未回傳 rowGroups、或需辨識列可見性時，讀 [Row Group 操作與結構讀回](13-operational-structure-and-row-groups.md#missing-row-groups)。Gap、Native Matrix 或 UI／Metadata 對照仍依本章與 [C3.1-R04](04-rules-r01-r04.md#c3-1-r04) 建立當次證據。**
 
 <a id="c3-1-r08-05"></a>
 ##### **C3.1-R08.05｜Manifest 與 Acceptance**
@@ -156,3 +156,7 @@ Auto Resize 應限制在實際使用的列／欄或核准區段，避免空白�
 * 不得為追求原生功能破壞 Readback、批次寫入、可還原與範本複製能力。
 
 **返回 [B2-A](01-general-assessment.md#b2-a)｜可選呈現或已核准小範圍操作：回 [B2-A.3-04](02-general-execution-and-recovery.md#b2-a-3-04)；涉及長期 Sheet／Manifest／Migration：轉 [B2-B](03-multi-sheet-and-structure.md#b2-b)。**
+
+### 必要操作參考
+
+R08.04 的 Before、After、實際 member visibility 與跨 Session 持久性分開驗收，缺必要 Before 首次 mutation 前 STOP。查 [RF08 Before／After](13-operational-structure-and-row-groups.md#rf08-before-after-acceptance)；不得以寫 probe 或同批 rowGroups 代替上述其他層證據。

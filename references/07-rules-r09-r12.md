@@ -193,15 +193,17 @@ Display Value 調整後，若既有條件格式仍可依 Stable Token 或其他�
 <a id="c3-1-r11"></a>
 ### **C3.1-R11｜Current Capability Gate｜目前可行操作判定**
 
-判定方式：先確認 R02.05 所列條件是否完整，再查 Current Capability Matrix。只有目前任務的 Environment、Method、Operation、Verified Scope、Readback 與 Formal Use Status 全部相符，才可判定可行；缺任一條件時不得由歷史成功或相近案例補推。
+Request 或讀回能力不明時，先查 [A1 操作問題導航](00-navigation.md#operational-navigation) 與當次工具 schema，記錄實際能取得的讀回層級。歷史承接方法仍以本 Gate 的環境、權限與證據範圍判定。
 
-本章不是歷史成功案例彙整，而是每次執行前必查的現行操作 Rule。只有 Current Capability Matrix 中的 Environment、Tool／Connector、Method、Operation、Request Shape、Data Type、Verified Scope、Readback 與 Formal Use Status 同時符合目前任務，才能在該範圍內操作。較早 Evidence 可保留於 Case／Reference，但不得另行建立第二份 Current 結論。
+判定方式：先確認 R02.05 所列條件是否完整，查閱下列 Capability Matrix 與適用操作參考，依當次實際證據形成 Current Capability Record。只有目前任務的 Environment、Method、Operation、Verified Scope、Readback 與 Formal Use Status 全部相符，才可判定可行；缺任一條件時不得由歷史成功或相近案例補推。
 
-**CURRENT GATE WARNING｜矩陣中 Last Verified Date 或 Evidence ID 為 NOT\_RECORDED 的列，不得直接判定為 Current Capability。Technical Evidence Status 只表示歷史技術證據；Formal Execution Authorization 必須另行符合目前 Target、Environment、Method、Scope 與授權。**
+本章是每次執行前必查的現行操作 Rule；下列矩陣保存既有方法的範圍與限制，不代替當次記錄。當次 Current Capability Record 的 Environment、Tool／Connector、Method、Operation、Request Shape、Data Type、Verified Scope、Readback 與 Formal Use Status 必須同時符合目前任務，才能在該範圍內操作。需要擴大已證明範圍時，依 R10 受控驗證。較早 Evidence 可保留於 Case／Reference，但不得另行建立第二份 Current 結論。
 
-**CURRENT GATE STATUS｜截至本版，矩陣中零列具備完整 Current Revalidation。所有列的 Last Verified Date 均為 NOT\_RECORDED，且 Evidence ID／Trace ID 尚未完整落地；因此本矩陣只能提供判定格式與歷史技術證據摘要，不得直接放行任何寫入、結構變更或 Production 操作。每次任務必須依當次 Environment、Tool／Connector、Method、Request Shape、Data Type、Scope、Readback 與 Authority 重新驗證。零列通過只阻止寫入、結構變更及 Production 操作；經 B2 准入允許的 bounded read-only discovery 可依 R01／R02 執行，但不得擴大讀取範圍，也不得由唯讀結果推導寫入授權。**
+**CURRENT GATE｜已累積的操作方法與當次准入分開判定。** 矩陣提供實際操作累積的技術模式、成功範圍與已知限制。優先用它和適用 Reference 選擇方法；方法的適用範圍與當次操作授權分開核對；既有成功不直接構成目前可寫或正式使用授權。
 
-下列矩陣保留原方法的歷史技術分類與限制，沒有新增公開版實測結果；Technical Evidence Status 與 Formal Execution Authorization 欄的原始分類不代表本套件使用者已取得當次操作授權。
+每次任務仍須依當次 Environment、Tool／Connector、Method、Operation、Request Shape、Data Type、Scope、Readback 與 Authority 判定。缺少當次必要證據或授權不得放行寫入、結構變更或 Production 操作；經 B2 准入允許的 bounded read-only discovery 可依 R01／R02 執行，不得擴大讀取範圍或由唯讀結果推導寫入授權。能力證據不足或組合改變時依 R10 受控驗證，不以猜測補足。
+
+下列矩陣保留原方法的技術分類與實際適用限制。Technical Evidence Status 與 Formal Execution Authorization 中的分類描述原證據及其適用邊界，不是對所有使用者、所有環境的整體認證或否定；當次仍須符合相應的准入與授權規則。
 
 <a id="c3-1-r11-01"></a>
 ##### **C3.1-R11.01｜Capability Identity**
@@ -242,14 +244,16 @@ Display Value 調整後，若既有條件格式仍可依 Stable Token 或其他�
 <a id="c3-1-r11-02-02"></a>
 ##### **C3.1-R11.02.02｜Evidence／Revalidation Record**
 
-| Capability ID | Last Verified Date | Evidence Source | Evidence ID／Trace ID | Revalidation Trigger | Superseded By |
-| :---- | :---- | :---- | :---- | :---- | :---- |
-| GS-WRITE-01 | NOT\_RECORDED | 私人歷史證據未隨公開版提供 | NOT\_RECORDED | Environment／Tool／Shape／Type／Scale changes | NONE\_RECORDED |
-| GS-BATCH-02 | NOT\_RECORDED | 私人歷史證據未隨公開版提供 | NOT\_RECORDED | request count／shape／data type／combination changes | NONE\_RECORDED |
-| GS-ATOMIC-01 | NOT\_RECORDED | 私人歷史證據未隨公開版提供 | NOT\_RECORDED | error class／tool／network path changes | NONE\_RECORDED |
-| GS-STRUCT-01 | NOT\_RECORDED | 私人歷史證據未隨公開版提供 | NOT\_RECORDED | operation／scope／Native Behavior／tool changes | NONE\_RECORDED |
-| GS-GROUP-01 | NOT\_RECORDED | 私人歷史證據未隨公開版提供 | NOT\_RECORDED | layout／depth／Gap／UI／API changes | NONE\_RECORDED |
-| GS-CLOUD-01 | NOT\_RECORDED | 私人歷史證據未隨公開版提供 | NOT\_RECORDED | action availability／permission／tool version changes | NONE\_RECORDED |
+依當次任務記錄 Last Verified Date、Evidence Source、Evidence ID／Trace ID、適用範圍與 Superseded By（如有），依 R11 判定當次必要欄位是否齊備，如實記錄證據，不以過往紀錄代替當次結果。下表列出重新驗證的觸發條件。
+
+| Capability ID | Revalidation Trigger |
+| :---- | :---- |
+| GS-WRITE-01 | Environment／Tool／Shape／Type／Scale changes |
+| GS-BATCH-02 | request count／shape／data type／combination changes |
+| GS-ATOMIC-01 | error class／tool／network path changes |
+| GS-STRUCT-01 | operation／scope／Native Behavior／tool changes |
+| GS-GROUP-01 | layout／depth／Gap／UI／API changes |
+| GS-CLOUD-01 | action availability／permission／tool version changes |
 
 * 矩陣最低欄位：Capability ID、Environment、Tool／Connector、Method、Operation、Request Shape、Data Type、Verified Scope、Readback Class、Known Limits、Technical Evidence Status、Formal Execution Authorization、Last Verified Date、Evidence Source、Evidence ID／Trace ID、Revalidation Trigger、Superseded By。  
 * 更新規則：新證據不能直接擴大能力範圍；若 Environment、工具版本、Request Shape、資料型態、權限或 Native Behavior 改變，需重新驗證。舊記錄以 Superseded By 指向本矩陣的目前列。

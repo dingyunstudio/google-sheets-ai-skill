@@ -4,116 +4,94 @@
 
 [![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/dingyunstudio)
 
-**A skill that guides AI agents operating on Google Sheets**, provided by 定沄整合設計工作室 (DingYun Studio).
+**A practical way for AI to work with Google Sheets: read the rules, back up first, then edit precisely and verify.**
 
-It helps an agent identify the spreadsheet, understand data responsibilities and approved boundaries, make bounded changes, immediately read back the actual result, and check protected content.
+Created by 定沄整合設計工作室 (DingYun Studio), this Skill brings together effective Google Sheets operating methods, troubleshooting experience and verification practices developed through actual use. It supports everyday data maintenance, formulas and presentation, cross-tab workflows, structural changes and workbook building.
 
-The skill provides methods and verification criteria. Available tools perform the actual reads and writes. It includes no connector, execution program or automatic workbook-building service and does not guarantee error-free AI behavior. Results depend on the actual operation and verification.
+> Version: 0.1.0 | Includes SKILL.md, 15 operating chapters and references, and two templates.
 
-> **Version: 0.1.0.**
->
-> Includes the Skill, 13 reference chapters and two templates. The package has completed native Google Sheets operation tests and a successful live ChatGPT editing test with a pre-edit backup and result readback.
+**Quick links:** [Key features](#features) · [Quick start](#usage) · [What you can do](#capabilities) · [Workflow](#workflow) · [Operating documents](#chapters) · [License and commercial use](#license)
 
-This English page covers the README. The operational chapters and templates are written in Traditional Chinese.
+<a id="features"></a>
 
-**Quick links:** [Editing scenarios](#capabilities) · [How to use it](#usage) · [Operating chapters](#chapters) · [License and commercial use](#license)
+## Key features
 
-<a id="capabilities"></a>
-
-## How can it help you edit Google Sheets?
-
-These are scenarios covered by the method. Each operation still requires suitable tools, permissions and verification capabilities in the current environment. Describe what you want to do in chat. The AI reads the sheet, confirms an approach, then operates and checks the result within the approved scope.
-
-### Common editing requests
-
-| What you want to do | What you can say | How the AI helps |
-|---|---|---|
-| **Understand the columns** | “Read this sheet and explain the columns. Do not edit.” | Perform bounded read-only discovery, distinguish inputs from formulas and sources, and report uncertainties. |
-| **Change a specific record** | “Find this record by ID and change only the assignee.” | Require a unique primary-key match, update approved fields, then read back identity and boundaries. |
-| **Match records across tabs** | “Match these two tabs by ID. Propose an approach first.” | Confirm source, target, field mapping and exceptions; keep planning read-only. |
-| **Add a dropdown** | “Add a dropdown and preserve the formulas.” | Confirm allowed values, dependencies and the structural change plan; after approval, verify validation, formulas and required metadata. |
-| **Display option percentages** | “Help me add a formula that displays a percentage for each option.” | Confirm the option-to-percentage mapping, data source and blank-value handling first; after approval, add the formula, verify its formula text and displayed result, and preserve the original inputs. |
-| **Investigate a formula error** | “This display formula is wrong. Check its source.” | Inspect formula text, effective results and sources; do not replace the formula with a fixed value. |
-| **Build a new workbook** | “Build a new workbook from the approved specification.” | Build an identified candidate, verify data, structure, formulas, controls and recovery, then return the decision to adopt it formally. |
-| **Investigate a partial write** | “Only part of the last change succeeded. Investigate first.” | Stop subsequent batches, read back each block and determine whether a bounded repair is eligible or execution must stop. |
-
-Before editing an existing Google spreadsheet, the AI creates and verifies one native full-workbook backup in the `old` subfolder of the specified task folder. Ordinary updates then follow the minimum necessary workflow, with bounded writes and immediate readback.
-
-### Supported workflows
-
-| What you can say | How the AI helps | What you receive |
-|---|---|---|
-| “Help me understand this sheet. Do not edit yet.” | Reads the specified range, distinguishes inputs, formulas and sources, and identifies uncertainties. | Column explanations, confirmed facts and open questions. |
-| “Change only the assignee for this record.” | Confirms a unique record and the approved field, then reads back immediately and checks the boundaries. | The actual field result, readback and checks on the protected content. |
-| “Display a percentage for each option and preserve the original data.” | Confirms the mapping, source and blank-value handling; after approval, adds the formula and checks the displayed result. | Checks of the formula, displayed result and preservation of the original inputs. |
-| “Build a new workbook from the specification so I can review it.” | Builds an identified Candidate and checks structure, data, formulas, validation and recovery conditions. | A candidate workbook, acceptance results and open decisions; you decide whether to adopt it formally. |
-
-Keeping the existing workbook, creating another file or formally switching versions follows the plan you approve. Unverified and incomplete work is reported explicitly.
+- **Read the rules first:** obtain SKILL.md, task navigation and applicable operating methods rather than acting from memory or starting from scratch.
+- **Native pre-edit backup:** create and verify one full-workbook native copy for each existing spreadsheet to be changed in an editing task. Reuse that backup for later batches in the same task.
+- **Precise edits:** establish record identity, data sources and approved boundaries; protect existing formulas, formats and structures.
+- **Immediate readback:** verify actual values, formulas, required metadata and protected boundaries rather than treating tool success as acceptance.
+- **Structured troubleshooting:** inspect current state, use established bounded recovery methods or stop; do not blindly replay writes.
 
 <a id="usage"></a>
 
-## How to use it
+## Quick start
 
-### Required tools and permissions
+### First use
 
-- An AI environment that can read the complete package and applicable chapters.
-- Google Drive/Sheets connected tools and target spreadsheet permissions supporting the native reads, writes and readback required for the task.
-- A GitHub connected tool and repository read access when loading from GitHub.
-
-The package specifies no account subscription tier. Available capabilities depend on the current environment, tools and permissions.
-
-### First load
-
-For GitHub loading, provide the repository below to an AI that can read it. In an environment supporting local skills, you can instead provide the entire google-sheets-ai-skill folder. Ask the AI to read [SKILL.md](SKILL.md), then provide your Google Sheets link and request:
+Provide this repository or the complete Skill folder to an AI that can read it, then supply your spreadsheet link and request. For example, in an environment with GitHub and Google Drive connections:
 
 ```text
-@github Use dingyunstudio/google-sheets-ai-skill and read SKILL.md first.
-@google drive Here is the Google spreadsheet: [spreadsheet link]
+@github Use dingyunstudio/google-sheets-ai-skill.
+Read SKILL.md, A1 task navigation and the applicable chapters in full first, then follow their rules.
+@google drive Here is my Google spreadsheet: [spreadsheet link]
 Read it and propose the changes. Do not edit yet.
 ```
 
 ### Continue using DYS in the same conversation
 
-After the first load, you can refer to this Skill as “DYS” in the same conversation, for example:
+After loading the Skill, refer to it as “DYS” in the same conversation without repeating the entire instruction.
 
 ```text
 Use DYS for this spreadsheet: [spreadsheet link]
 Find this record by ID and change only the assignee. Leave everything else alone.
 ```
 
-In the same conversation, continue with additional requirements. A new target, tab or scope requires fresh identification; a new conversation must obtain the package and current state again. When using both Docs and Sheets methods, identify the document type from the URL and task, rather than the “DYS” brand name alone.
+Route each new task through A1 again; identify any new target, tab or scope afresh. A new conversation must obtain the Skill and current state again. When using both Docs and Sheets methods, select the method by document URL and actual task, not the DYS brand name alone.
 
-### How the AI handles your request
+<a id="capabilities"></a>
 
-1. **Identify the target and data.** The agent obtains technical identifiers; it asks you about ambiguities that affect intent, scope or business meaning. The [task contract](templates/task-contract.md) is an agent work record, not a mandatory user form.
-2. **Present a concrete plan and obtain explicit approval.** Reading, planning, writing, creating a candidate and formal cutover have separate boundaries. Technical edit access does not establish authorization.
-3. **Back up, then match the method to the risk.** For each editing task, identify the specified task folder, create or reuse its unique `old` subfolder, and verify a native full-workbook copy there before the first spreadsheet mutation. Ordinary updates then keep the minimum-first write path; structural changes, coherent cross-sheet writes, migration and anomalies trigger additional checks.
-4. **Immediately read back each bounded write unit.** Compare values, formulas, required metadata and guards. A success response is not the result.
-5. **Report verifiable outcomes.** Ordinary updates report Expected, Actual, Readback and PASS or STOP. More complex tasks use the [verification report](templates/verification-report.md), including gaps and the last safe stopping point.
+## What you can do
+
+| Request | What you can say | How the Skill guides the AI |
+|---|---|---|
+| Read-only discovery | “Explain these columns. Do not edit yet.” | Distinguish inputs, formulas, data sources and open questions. |
+| Precise record updates | “Find this record by ID and change only the assignee.” | Confirm a unique primary key, approved fields and protected boundaries. |
+| Cross-tab workflows | “Match these tabs by ID and propose an approach first.” | Confirm sources, targets, mappings and exceptions; keep planning read-only. |
+| Dropdowns and conditional formatting | “Add a dropdown and preserve the existing formulas.” | Confirm allowed values, dependencies and structures; after approval, verify rules, formulas and metadata. |
+| Formulas and percentages | “Show a percentage for each option and preserve the original inputs.” | Check mappings, blanks, formula text, actual values and displayed results. |
+| Tabs and Row Groups | “Organize the groups while preserving headers and collapsed states.” | Check Before/After, group ranges, member visibility and required persistence. |
+| Workbook building and migration | “Build a new workbook from the approved specification for review.” | Build an identified Candidate; verify structure, data, formulas, controls, mapping and recovery; formal adoption remains your decision. |
+| Formula or write troubleshooting | “Only part of the last change succeeded. Investigate first.” | Check formulas and results separately, stop subsequent batches, and determine whether bounded recovery is eligible or execution must stop. |
+
+These are operating methods provided by the Skill. Actual execution depends on current tools, permissions, authorization and verification capability. Keeping the original workbook, creating another file or formally switching versions follows the approved plan.
+
+<a id="workflow"></a>
+
+## How the AI handles your request
+
+1. **Read the methods:** obtain [SKILL.md](SKILL.md), [A1 task navigation](references/00-navigation.md#a1) and the applicable rules and operational references before proceeding; no execution without required content.
+2. **Confirm target and authorization:** identify the target, record keys, scope, data responsibilities and tool capability; present a concrete plan and obtain explicit approval. Read-only and planning tasks do not write. The [task contract](templates/task-contract.md) is an AI work record, not a mandatory user form.
+3. **Back up first:** before modifying each existing spreadsheet, create a native full-workbook copy in the unique `old` subfolder of the specified task folder. Verify its identity, location and required contents, then report a brief confirmation before editing. Do not write if the backup cannot be verified; reuse it for later batches of the same task.
+4. **Edit precisely and read back:** choose a method appropriate to the approved scope and risk. Immediately check actual results and guards after each Write Unit; use the applicable recovery or stop rule if an anomaly appears.
+5. **Report outcomes:** ordinary edits report Backup, Expected, Actual, Readback and PASS or STOP. More complex tasks use the [verification report](templates/verification-report.md) and state actual gaps and the stopping point.
 
 <a id="verification"></a>
 
-### Test coverage and limits
+**Acceptance is based on the current task's result.** Established operating knowledge remains useful in a new conversation; the AI still checks the current tools, data and applicability rather than assuming another environment's results apply. Report incomplete work in the current task accurately.
 
-Four batches of isolated Google Sheets backend scenarios have been tested in Codex. They cover bounded value updates, cross-sheet transfers, dropdowns and percentage formulas, staged writes, selected structural operations, bounded repair and stopping behavior, and workbook construction and migration using five fictional records. Results apply only to each batch's frozen package version, tools, data types and scope. A live ChatGPT editing task also succeeded: a backup was created before editing, the spreadsheet was changed, and the result was confirmed by target readback. In that task, Sheets `modified_time` updated later than the data readback; the cause was not established, so the timestamp alone was not used to judge write success.
+## Environment
 
-Structural results from the isolated scenarios are primarily API and metadata evidence. Visual interaction, cross-session behavior, permission enforcement, real interruptions or concurrent edits, and full restoration remain unverified. These results do not establish complete acceptance of the Skill or support across all environments.
+- An AI environment that can read the complete Skill and applicable chapters.
+- Tools and document permissions supporting the necessary native Google Drive/Sheets reads, edits, backups and readback.
+- Relevant cell/structure metadata for formulas, validation, protection, merges and Row Groups; visible-result evidence for layout- or interaction-sensitive tasks.
 
-### Environment and local installation
-
-- An AI environment that can read the complete package and relevant chapters.
-- Tools supporting the required native Google Sheets reads, writes and readback, with the necessary document permissions.
-- Corresponding cell or structure metadata for formula, validation, protection, merge and Row Group verification; visible-result evidence when layout or interaction matters.
-
-Plain-text access supports understanding and planning. It does not establish that edits or structural verification have been completed. No account subscription tier or universally available connector is assumed. Check the current schema, permissions, scope and evidence for each operation.
-
-Reading GitHub does not establish Google Sheets write capability. Local installation depends on the AI tool. Keep SKILL.md, references, templates, LICENSE, LICENSES and COMMERCIAL.md together so navigation and licensing information remain available. Local historical backups in old directories are excluded from installation and public packages.
+The package includes no connector, execution program or automatic workbook-building service, specifies no subscription tier and does not guarantee error-free AI behavior. Plain-text access supports understanding and planning, not write or structural verification capability. GitHub loading requires repository read access; local installation depends on the AI tool. Keep SKILL.md, references, templates, LICENSE, LICENSES and COMMERCIAL.md together. Exclude local historical `old` backups from installation.
 
 <a id="chapters"></a>
 
-## Chapters and source principles
+## Operating documents
 
-### Operating chapters
+Start with [SKILL.md](SKILL.md) and A1, then read applicable chapters rather than loading every reference for every task. Rules define admission and stopping boundaries. Operational references provide concrete methods, requests, readback and troubleshooting; they are not independent authorization.
 
 | Chapter | Purpose |
 |---|---|
@@ -130,14 +108,10 @@ Reading GitHub does not establish Google Sheets write capability. Local installa
 | [10 Build R13–R22](references/10-build-r13-r22.md) | Sheet responsibilities, data contracts, candidates and reconciliation |
 | [11 Build gates and acceptance](references/11-reference-build-gates-and-acceptance.md) | Required mapping, manifests, acceptance and return conditions |
 | [12 Terms and naming](references/12-terms-and-naming.md) | E5: terms, canonical/display/alias and unknown values |
+| [13 Structure and Row Group operations](references/13-operational-structure-and-row-groups.md) | Before/After, groups, visibility, structural operations and troubleshooting |
+| [14 Cell and batch operations](references/14-operational-cells-and-batches.md) | Requests, field masks, formulas, readback, batch errors and migration |
 
-Read chapters as needed. Chapters 08 and 11 remain supporting references; their location does not make them independent authorization or evidence of historical test success. The operational chapters and templates are written in Traditional Chinese; this English introduction does not make the whole package bilingual.
-
-### Relationship to the source method
-
-This skill preserves qualified rule identifiers, applicability, exceptions, capability limits and stop/recovery boundaries. Private identifiers and unnecessary cases are removed, and private cross-manual dependencies are replaced with task inputs and approved specifications. Examples may be removed entirely or in part while necessary mechanics remain in the rules.
-
-No private manuals, central ledger or separate collaboration-method installation are required. Each workbook's owner defines its business fields, status values and canonical sources.
+Operating chapters and templates are written in Traditional Chinese; the English README is a user introduction. Chapters 08 and 11 are supporting references; 13 and 14 provide concrete operating methods. No private manuals, central ledger or separate collaboration-method installation are required. Each workbook owner defines business fields, status values and canonical sources.
 
 <a id="license"></a>
 
