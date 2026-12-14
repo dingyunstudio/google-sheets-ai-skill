@@ -6,11 +6,20 @@ license: See LICENSE for file-specific terms
 
 # Google Sheets AI Editing Skill
 
-**必讀、持續適用與備份閘門**｜使用者在同一對話指定本 Skill 後，後續 Google Sheets 任務持續適用，不需每次重提。開始任務先完整取得本檔與 A1 任務導航，再依 A1 讀完本次適用的必要章節；內容截斷、僅有摘要或上下文已遺失時，補讀後才能操作。每個會修改既有 Spreadsheet 的操作任務，在首次 Sheet Mutation 前，必須先確認本次指定的任務資料夾；其中尚無 `old` 子資料夾時，就在該資料夾內建立，已有對應的 `old` 則沿用。接著建立修改前的 Google 原生整簿備份檔，將備份檔放入該 `old` 子資料夾並讀回驗證；未通過驗證不得寫入。
+## 強制進場與寫入閘門
+
+**先讀 Skill → 確認任務 → 取得授權 → 驗證事前備份 → 有界操作 → 立即讀回 → 回報結果。** 不得因工具可直接寫入、任務看似簡單或 AI 已知做法而跳過前置步驟。
+
+1. **LOAD｜必讀與持續適用**：使用者在同一對話指定本 Skill 後，後續 Google Sheets 任務持續適用，不需每次重提。開始任務先完整取得本檔與 [A1 任務導航](references/00-navigation.md#a1)（A1.0～A1.5），再讀本次適用的必要正文與具體操作參考。內容截斷、僅有摘要／檔名或上下文已遺失，先補讀。新對話重新取得套件與現況；同一對話新任務重新分流。未取得必要正文，不開始操作。
+2. **IDENTIFY／AUTHORIZE｜當次准入**：依 B2、R01～R04、R11 確認 Target、Source、資料責任、範圍、實際工具及授權。唯讀／規劃保持唯讀，不能把規劃自動轉成修改。
+3. **BACKUP｜首次 Sheet Mutation 前**：每個會修改既有 Spreadsheet 的操作任務，對每份目標依 [R03.06](references/04-rules-r01-r04.md#c3-1-r03-06) 在指定任務資料夾內唯一定位 `old`（不存在才建立），建立 Google 原生整簿備份並讀回驗證。未通過不得修改；同一任務後續批次沿用，UNKNOWN 先查實際狀態而非重播 copy。
+4. **EXECUTE／VERIFY／REPORT**：依適用 Rule 與操作 Reference 執行核准的 Write Unit，每批立即讀回，按原規則判定 PASS／STOP 與 Recovery。先讀與備份不可由事後報告補做。
+
+**首次寫入前簡短確認（不是額外的使用者核准或必填表）**：列出已實際取得的 Skill／A1 與適用章節、核准 Target／範圍與備份 ID／URL、`old` 位置及驗證結果。僅有自述、勾選或工具 success 不算完成；缺必要讀取、授權、備份或可驗證能力，依原規則維持唯讀或停止。只有唯讀或規劃的任務不建立不必要備份。
 
 這是一套輔助 AI 安全操作 Google Sheets 的方法與檢查準則，由定沄整合設計工作室整理。實際讀寫由當次可用的工具執行；本 Skill 不自帶連線、執行程式或自動建置服務。
 
-版本 0.1.0。當前可行性須依本次任務的工具、權限、範圍與必要驗證判定；歷史技術分類或其他環境的成功不能作為當次能力證明。已測範圍與未測限制見[實測範圍與限制](README.md#verification)。
+版本 0.1.0。操作規則與實用參考提供實際使用累積的方法及排錯經驗。優先查閱既有操作方法，再依本次任務的工具、權限、範圍與必要驗證判定可行性。既有方法不是當次授權，其他環境成功也不能取代本次必要證據。
 
 ## 進場
 
@@ -26,6 +35,8 @@ license: See LICENSE for file-specific terms
 **首次 Mutation 准入**｜依 B2-A、R03 與 R11 完成當次 Capability／Recovery、Write Unit、Readback 與停止條件判定。對每份要修改的既有 Spreadsheet，先唯一定位本次指定任務資料夾及其中的 `old`，建立一份 Google 原生整簿備份，讀回確認備份 ID、原生 MIME、`old` 的 parent ID 等於任務資料夾 ID、備份 parent ID 等於 `old` ID 與必要內容，並在首次 Sheet Mutation 前留下簡短的備份確認。缺少任一必要條件時維持唯讀；Before State、版本歷史或事後副本不能代替這次的事前原生備份。
 
 ## 合併本次適用的操作路徑
+
+依 [A1 問題分流](references/00-navigation.md#operational-navigation) 查具體 Request、讀回與替代方法。一般 metadata 缺少 Row Group 時，先分辨需要 [Before 或操作後 Readback](references/13-operational-structure-and-row-groups.md#missing-row-groups)，並查 [精確零命中結構讀回](references/13-operational-structure-and-row-groups.md#zero-match-structure-readback) 的操作方法及准入限制；一般 metadata 未回傳不等於所有方法均不可用，但不得以 batchUpdate 繞過必要 Before 或備份。遇能力不明、讀回缺欄位、Request shape 不明，或準備判定做不到／更換環境時，先在允許的唯讀範圍查對應方法。已發生 warning、未知寫入或資料異常，立即依適用 STOP／Recovery 保留現場。
 
 一般寫入共同前提：B2-A 准入、[安全基線 R01](references/04-rules-r01-r04.md#c3-1-r01)、[Readback R04](references/04-rules-r01-r04.md#c3-1-r04)、[Current Capability R11](references/07-rules-r09-r12.md#c3-1-r11)。先判定當次方法與範圍，再按需讀下表；索引不取代正式規則，不預設全章載入。
 
