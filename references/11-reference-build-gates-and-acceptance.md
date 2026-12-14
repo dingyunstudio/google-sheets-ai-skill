@@ -188,3 +188,7 @@
 [D4](09-build-entry-r01-r12.md#d4) 不另行維護名詞定義。工作簿、分頁、Current、Event、Registry、Link、View、System、Mapping、Manifest、Candidate、Migration、Readback、Gate、Recovery 與 Supersede 等正式語意，統一查閱 [E5.1-R01](12-terms-and-naming.md#e5-1-r01)。
 
 **下一步導航｜查名詞定義、中文／英文對照、Alias 或正式語意：前往 [E5.1-R01](12-terms-and-naming.md#e5-1-r01)；查這些名詞如何搭建：返回 [D4.1](09-build-entry-r01-r12.md#d4-1) 對應 Rule；查平台操作方法：前往 [C3](04-rules-r01-r04.md#c3)。**
+
+### Reconciliation 計數約束
+
+同一批 source rows 以成功、失敗、跳過等互斥 outcome 對帳；若某來源值已明確核准映射 UNKNOWN 且成功寫入，UNKNOWN 是成功子集（另列狀態分布），不能再加到總筆數。新未映射值另列 STOP，送出前不得寫。具體批次、型別、公式、Note 與來源追溯方法見 [候選及遷移對帳](14-operational-cells-and-batches.md#candidate-migration-reconciliation)。

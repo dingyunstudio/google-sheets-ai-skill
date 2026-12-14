@@ -9,17 +9,17 @@
 
 | 類型 | 應保存的內容 |
 | :---- | :---- |
-| **Rule** | 已驗證後整理出的完整、可直接執行方法。只讀 Rule 就應能完成操作，不必先讀 Reference。 |
+| **Rule** | 確立現行操作方法、准入、授權、驗證與停止條件。 |
 | **Case** | 單一具名情境的成功／失敗結果，用來說明 Rule 在特定情境中的實際結果與限制。 |
-| **Reference** | Rule 形成過程中的多輪驗證、完整證據、詳細診斷與能力邊界。只在查證、重播、診斷或重新驗證時閱讀。 |
+| **Reference** | 通用操作範例、Request、Readback、診斷、建置模板及既有證據的能力邊界。依本次任務或問題選讀。 |
 
-**使用邊界｜Rule 不得把必要操作步驟留到 Reference；一般操作只讀 Rule 即可。Reference 只用於查證、重播、診斷或重新驗證，不得成為第二套 Current 操作入口。**
+**使用邊界｜先依適用 Rule 確認當次條件。需要具體 Request、讀回或替代方法時，依 [A1 問題分流](00-navigation.md#operational-navigation) 加讀操作 Reference；建置依 D4 指定的支援參考。授權、驗收和停止條件由適用 Rule 判定。**
 
-定位：Google Sheets 操作方法、結果驗證與受控 Recovery；本套件為原方法的公開適配。
+定位：Google Sheets 操作方法、結果驗證與受控 Recovery。
 
 **第三大段｜核心編輯、API／Connector、格式與驗證證據**
 
-本段改以實際閱讀與施工順序排列，以本套件規則識別為準。先讀 Rule 決定現在應如何操作。本套件不附私人 Case 或歷史 Trace；需要重新驗證時，使用當次已核准的 request、response、讀回資料與紀錄位置。必要的通用支援參考依明確路由閱讀，不另建立歷史證據入口。
+依實際閱讀與施工順序查閱規則。先讀 Rule 決定操作方式，再依導航查具體操作 Reference。需要驗證時，使用當次已核准的 request、response、讀回資料與紀錄位置。
 
 ## **快速判斷摘要**
 
@@ -137,7 +137,7 @@ Pre-read → Bounded Write → Immediate Readback → Expected／Actual → Guar
 
 涉及寫入時，Pre-read 應同時確認本次需保留的公式、note、dataValidation 與必要相鄰識別欄位；Readback 依 [C3.1-R04](04-rules-r01-r04.md#c3-1-r04) 選擇對應證據層。
 
-章節定位與保留邊界：本章承擔 Spreadsheet Safety／Execution Baseline，涵蓋 Workbook Discovery、Sheet Map、Column Data Dictionary、Allowed Values、bounded Write Unit、Write Planning、Payload Escalation、Connector Capability、Verification、Failure Classification、Evidence、Schema 對應與長期維護。歷史技術分類只說明原方法的證據範圍；本套件不提供私人原始紀錄，不可將其視為當前能力或 Production 授權。
+章節定位與保留邊界：本章承擔 Spreadsheet Safety／Execution Baseline，涵蓋 Workbook Discovery、Sheet Map、Column Data Dictionary、Allowed Values、bounded Write Unit、Write Planning、Payload Escalation、Connector Capability、Verification、Failure Classification、Evidence、Schema 對應與長期維護。技術分類說明各方法的適用範圍；當前能力及 Production 授權依實際任務准入。
 
 **返回 [B2-A](01-general-assessment.md#b2-a)｜規劃完成且准入條件齊全：回 [B2-A.3-02](02-general-execution-and-recovery.md#b2-a-3-02) 選擇 Write Mode；仍缺目標、Owner、範圍或能力證據：回 [B2-A.2-03](01-general-assessment.md#b2-a-2-03)。**
 

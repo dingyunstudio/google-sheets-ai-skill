@@ -310,7 +310,7 @@ Named Range 包含 Target 本身也不必然阻塞；必須確認它是否形成
 <a id="c3-1-r05-05-09"></a>
 ###### **C3.1-R05.05-09｜Capability Boundary**
 
-此模式目前只能標記為：VERIFIED\_WITH\_LIMITS。
+此操作模式的能力分類為 VERIFIED\_WITH\_LIMITS，適用條件如下。
 
 已驗證範圍：
 
@@ -334,7 +334,7 @@ Immediate Readback 完成
 
 Merge／format／validation guards 完成
 
-未驗證範圍：
+需另依 R11 判定的其他操作情境：
 
 non-anchor merged cell
 
@@ -359,9 +359,9 @@ cross-sheet atomic repair
 超出已驗證範圍時必須重新做最小 Capability revalidation，不得自動沿用成功結論。
 
 <a id="c3-1-r05-05-10"></a>
-###### **C3.1-R05.05-10｜公開證據邊界**
+###### **C3.1-R05.05-10｜操作適用邊界**
 
-本方法的來源歷史紀錄不包含於公開套件；前節 VERIFIED_WITH_LIMITS 只表示原方法曾有特定條件的歷史證據，不代表目前 Runtime 已通過驗收。當次可行性須回 [C3.1-R11](07-rules-r09-r12.md#c3-1-r11)，且不得由歷史成功推定當前授權。
+前節 VERIFIED_WITH_LIMITS 對應所列操作條件。當次可行性須回 [C3.1-R11](07-rules-r09-r12.md#c3-1-r11)，且不得由歷史成功推定當前授權。
 
 * PRODUCTION\_APPROVED：除 VERIFIED 外，另有正式授權、Recovery 與 Acceptance。
 
@@ -414,6 +414,8 @@ fields 只列本次要修改的屬性；只更新值時可限定 userEnteredValu
 5\. L3 Structure Readback：以 updatedSpreadsheet 或跨 Session metadata 驗證群組、凍結、條件格式、保護與分頁結構。
 
 6\. 保存 Expected、Actual、request hierarchy、field mask、Target Identity、Trace／Evidence 與能力邊界。
+
+實際參數與回傳路徑查 [三層讀回](14-operational-cells-and-batches.md#three-layer-readback) 和 [同批結構讀回](13-operational-structure-and-row-groups.md#structure-readback)。Field Mask 或批次結果異常，查 [錯誤排查](14-operational-cells-and-batches.md#batch-errors)。
 
 <a id="c3-1-r06-02"></a>
 ##### **C3.1-R06.02｜Request Shape 原則**
@@ -497,3 +499,7 @@ fields 只列本次要修改的屬性；只更新值時可限定 userEnteredValu
 批次完成後逐區塊驗證值、公式與必要 metadata；任一 request mismatch、結果未知或出現額外 mutation 時，停止後續批次並依已成功／未成功範圍建立最小 Repair。
 
 **返回 [B2-A](01-general-assessment.md#b2-a)｜批次全部通過：回 [B2-A.3-04](02-general-execution-and-recovery.md#b2-a-3-04)；部分成功、Mismatch 或能力不明：立即轉 [B2-A.4-01](02-general-execution-and-recovery.md#b2-a-4-01)。**
+
+### 合併格 anchor 的證據邊界
+
+原 B2:C2 merge 的單格 B2 清除只用 `updateCells`、`rows:[{"values":[{}]}]`、fields `userEnteredValue`；讀回三種值欄消失，其他回傳 CellData 及結構不變；C2 為 non-anchor，STOP 無寫入。歷史另有兩次 bounded repair，保留 merge/validation hash、Expected/Actual。這僅支持候選、已唯一定位 top-left、單格、無 formula/validation/note/hyperlink、Owner 與即時 guard 的限定情境；多格、non-anchor、公式、其他角色、並行、大範圍、型態替換、未知 rollback／跨頁仍需各自當次證據。若 fresh read 仍是 Before，停止並確認新授權，不將成功訊息或 XLSX 缺欄位當原生證明。

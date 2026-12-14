@@ -9,11 +9,11 @@
 
 | 類型 | 應保存的內容 |
 | :---- | :---- |
-| **Rule** | 已驗證後整理出的完整、可直接執行方法。只讀 Rule 就應能完成操作，不必先讀 Reference。 |
+| **Rule** | 確立現行操作方法、准入、授權、驗證與停止條件。 |
 | **Case** | 單一具名情境的成功／失敗結果，用來說明 Rule 在特定情境中的實際結果與限制。 |
-| **Reference** | Rule 形成過程中的多輪驗證、完整證據、詳細診斷與能力邊界。只在查證、重播、診斷或重新驗證時閱讀。 |
+| **Reference** | 通用操作範例、Request、Readback、診斷、建置模板及既有證據的能力邊界。依本次任務或問題選讀。 |
 
-**使用邊界｜Rule 不得把必要操作步驟留到 Reference；一般操作只讀 Rule 即可。Reference 只用於查證、重播、診斷或重新驗證，不得成為第二套 Current 操作入口。**
+**使用邊界｜先依適用 Rule 確認當次條件。需要具體 Request、讀回或替代方法時，依 [A1 問題分流](00-navigation.md#operational-navigation) 加讀操作 Reference；建置依 D4 指定的支援參考。授權、驗收和停止條件由適用 Rule 判定。**
 
 ##### **本段定位**
 
@@ -42,7 +42,7 @@
 
 ##### **閱讀方式**
 
-先讀 [D4.0](09-build-entry-r01-r12.md#d4-0) 確認入口與停止條件；再讀 [D4.1](09-build-entry-r01-r12.md#d4-1) Rule 取得現行搭建規格。特定建置案例不包含於公開套件；需要完整清單、矩陣、Manifest、Mapping 或驗收資料時讀 [D4.3](11-reference-build-gates-and-acceptance.md#d4-3) Reference。Case 與 Reference 不得取代 Rule，也不得自行擴大為 Production 授權。
+先讀 [D4.0](09-build-entry-r01-r12.md#d4-0) 確認入口與停止條件；再讀 [D4.1](09-build-entry-r01-r12.md#d4-1) Rule 取得現行搭建規格。具體操作參考請查 [結構與 Row Group](13-operational-structure-and-row-groups.md#structure-readback)、[候選建置及遷移](14-operational-cells-and-batches.md#candidate-migration-reconciliation)。需要完整清單、矩陣、Manifest、Mapping 或驗收資料時讀 [D4.3](11-reference-build-gates-and-acceptance.md#d4-3) Reference。Case 與 Reference 不得取代 Rule，也不得自行擴大為 Production 授權。
 
 **責任邊界**
 
@@ -58,14 +58,15 @@
 | **需要直接搭建或修改工作簿結構** | [D4.1](09-build-entry-r01-r12.md#d4-1)｜Rule | 依具名 Rule 取得可直接執行的最低規格；一般施工以 Rule 為第一入口 | 完成 Specification／Build 後回 [B2-B.5](03-multi-sheet-and-structure.md#b2-b-5) 或 [B2-B.6](03-multi-sheet-and-structure.md#b2-b-6) |
 | **需要完整模板、矩陣或驗證證據** | [D4.3](11-reference-build-gates-and-acceptance.md#d4-3)｜Reference | 查 Mapping、Gate、Acceptance、狀態、Manifest、責任矩陣及詳細證據 | 回對應 [D4.1](09-build-entry-r01-r12.md#d4-1) Rule；READY\_FOR\_RELEASE\_REVIEW 後回 [B2-B.6](03-multi-sheet-and-structure.md#b2-b-6) |
 | **需要平台 API／Connector 實際方法** | [C3.1](04-rules-r01-r04.md#c3-1)｜Rule | 查 Request、Metadata、Readback、Structure Operation 與 Capability Gate | 回 [D4](09-build-entry-r01-r12.md#d4) 完成搭建驗證，再回 [B2-B](03-multi-sheet-and-structure.md#b2-b) |
+| **需要通用 Candidate／Migration／Row Group 實例** | [候選建置與對帳](14-operational-cells-and-batches.md#candidate-migration-reconciliation) · [結構讀回](13-operational-structure-and-row-groups.md#structure-readback) | 先建後刪、實際 ID、容量、分批對帳、群組 Before／After 與失敗停點 | 回適用 D4.1 Rule／D4.3 Acceptance；不代替 B2-B 授權 |
 | **需要名詞、Alias 或命名規範** | [E5.1-R01](12-terms-and-naming.md#e5-1-r01) | 查 Current 定義、Canonical Value、Display Label、Deprecated／Superseded | 回原 [D4](09-build-entry-r01-r12.md#d4) Rule 或 [B2-B](03-multi-sheet-and-structure.md#b2-b) 判定點 |
 
 * 停止條件：若需求目的、Owner、Canonical Source、版本、禁止範圍或治理決策不明，返回 [B2-B](03-multi-sheet-and-structure.md#b2-b)；若只是技術欄位、方法或驗收格式尚未完成，可留在 Specification Draft，不得自行轉成 Approved Build。
 
 | 區塊 | 正式責任 | 使用方式 |
 | :---- | :---- | :---- |
-| **[D4.1](09-build-entry-r01-r12.md#d4-1)｜Rule** | 已驗證後整理出的完整、可直接執行搭建方法 | 一般建置第一入口；不必先讀 Reference |
-| **[D4.3](11-reference-build-gates-and-acceptance.md#d4-3)｜Reference** | Rule 形成過程的完整模板、矩陣、驗證證據與能力邊界 | 只在查證、重播、診斷或重新驗證時閱讀 |
+| **[D4.1](09-build-entry-r01-r12.md#d4-1)｜Rule** | 已驗證後整理出的完整、可直接執行搭建方法 | 一般建置先讀 Rule；遇到具體方法、排錯或驗收問題，主動查下列操作 Reference |
+| **[D4.3](11-reference-build-gates-and-acceptance.md#d4-3)｜Reference** | Rule 形成過程的完整模板、矩陣、驗證證據與能力邊界 | Mapping、建置 Gate 或驗收有需要時依規則讀取 |
 | **[C3](04-rules-r01-r04.md#c3)** | 實際 Google Sheets API／Connector／Metadata／Readback 方法 | [D4](09-build-entry-r01-r12.md#d4) 需要技術施工或驗證時進入，完成後回 [D4](09-build-entry-r01-r12.md#d4) |
 | **[B2-B](03-multi-sheet-and-structure.md#b2-b)** | 治理准入、Authority、Source、Candidate Gate 與 Release 決定 | [D4](09-build-entry-r01-r12.md#d4) 不能取代治理核准；完成後必須返回 |
 | **[E5](12-terms-and-naming.md#e5)** | 名詞、命名、Alias 與唯一 Current 定義 | 名詞衝突時停止並查 [E5](12-terms-and-naming.md#e5) |
@@ -92,10 +93,10 @@ Rule 是 [D4](09-build-entry-r01-r12.md#d4) 的現行搭建原則；Reference �
 | 建立 Validation | [D4.1-R04](09-build-entry-r01-r12.md#d4-1-r04)、R05 | 共同前提、允許值、錯誤處理、套用範圍與 Readback。 |
 | 建立公式或 Projection | [D4.1-R04](09-build-entry-r01-r12.md#d4-1-r04)、R06、R17 | 來源契約、公式依賴、刷新、過期、不一致與修復。 |
 | 建立 View／報表 | [D4.1-R04](09-build-entry-r01-r12.md#d4-1-r04)、R07、R08、R17 | View 的資料責任、最小建置入口、衍生欄位與保護。 |
-| 修改既有資料結構 | [D4.1-R09](09-build-entry-r01-r12.md#d4-1-r09)、R14 | 結構差異、相依物件、Candidate、Manifest 與驗證。 |
-| 建立 Candidate Workbook | [D4.1-R10](09-build-entry-r01-r12.md#d4-1-r10)、R21；[D4.3-RF04](11-reference-build-gates-and-acceptance.md#d4-3-rf04)、RF06、RF07 | 候選環境、建置順序、技術 Gate、Acceptance、Readback 與完成狀態。 |
+| 修改既有資料結構 | [D4.1-R09](09-build-entry-r01-r12.md#d4-1-r09)、R14 | 結構差異、相依物件、Candidate、Manifest 與驗證；[群組結構與讀回](13-operational-structure-and-row-groups.md#structure-readback)。 |
+| 建立 Candidate Workbook | [D4.1-R10](09-build-entry-r01-r12.md#d4-1-r10)、R21；[D4.3-RF04](11-reference-build-gates-and-acceptance.md#d4-3-rf04)、RF06、RF07 | 候選環境、建置順序、技術 Gate、Acceptance、Readback 與完成狀態；[候選建置實例](14-operational-cells-and-batches.md#candidate-migration-reconciliation)。 |
 | 建立全新工作簿 | [D4.1-R11](09-build-entry-r01-r12.md#d4-1-r11)、R20；[D4.3-RF08](11-reference-build-gates-and-acceptance.md#d4-3-rf08)～RF09 | 工作簿最低結構、命名、Manifest 與分頁責任矩陣。 |
-| 建立 Migration／Mapping | [D4.1-R12](09-build-entry-r01-r12.md#d4-1-r12)、R22；[D4.3-RF01](11-reference-build-gates-and-acceptance.md#d4-3-rf01) | 唯一 Mapping Template、批次、Unknown、Provenance、Reconciliation。 |
+| 建立 Migration／Mapping | [D4.1-R12](09-build-entry-r01-r12.md#d4-1-r12)、R22；[D4.3-RF01](11-reference-build-gates-and-acceptance.md#d4-3-rf01) | 唯一 Mapping Template、批次、Unknown、Provenance、Reconciliation；[跨簿遷移實例](14-operational-cells-and-batches.md#cross-workbook-migration)。 |
 | 建立單一狀態欄位 | [D4.1-R15](10-build-r13-r22.md#d4-1-r15) | 狀態值、轉換規則、寫入者、證據與停止條件。 |
 | 建立多軸狀態模型 | [D4.1-R16](10-build-r13-r22.md#d4-1-r16) | 工作、執行、授權、發布、驗證狀態軸與安全更新順序。 |
 | 建立 Event 歷史 | [D4.1-R13.02](10-build-r13-r22.md#d4-1-r13-02)、R18 | 事件列粒度、只新增原則、分群方式與共同安全規則。 |
@@ -103,7 +104,7 @@ Rule 是 [D4](09-build-entry-r01-r12.md#d4) 的現行搭建原則；Reference �
 | 建立 Link 關聯 | [D4.1-R13.04](10-build-r13-r22.md#d4-1-r13-04)、R14 | 多對多關聯列、角色、順序、有效期間與正式來源。 |
 | 查完整清單、矩陣或名詞 | [D4.3-RF01](11-reference-build-gates-and-acceptance.md#d4-3-rf01)、RF04、RF06～RF10 | Migration 清單、Gate、驗收、Readback、Manifest、矩陣與 [D4](09-build-entry-r01-r12.md#d4) 語彙。 |
 
-使用方式：從下方任務導航表選擇目前要完成的工作，再進入指定 Rule；需要完整欄位、矩陣、Mapping、Manifest 或驗收條件時，再讀對應 Reference。歷史拆分與重整紀錄不作第二套入口。
+使用方式：從下方任務導航表選擇目前要完成的工作，再進入指定 Rule；需要完整欄位、矩陣、Mapping、Manifest 或驗收條件時，再讀對應 Reference；遇到具體操作則加讀 [建置與遷移](14-operational-cells-and-batches.md#candidate-migration-reconciliation)、[群組建立與收合](13-operational-structure-and-row-groups.md#create-and-collapse) 或 [公式、Validation 與 Note](14-operational-cells-and-batches.md#formula-validation-notes)。歷史拆分與重整紀錄不作第二套入口。
 
 <a id="d4-1"></a>
 ## **D4.1｜Rule｜搭建規格**
